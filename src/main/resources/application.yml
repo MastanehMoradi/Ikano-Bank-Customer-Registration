@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: registration-service
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+  jackson:
+    time-zone: UTC
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+
+clients:
+  document-verification:
+    base-url: ${DOCUMENT_VERIFICATION_BASE_URL:http://localhost:8090}
+    connect-timeout: ${DOCUMENT_VERIFICATION_CONNECT_TIMEOUT:2s}
+    read-timeout: ${DOCUMENT_VERIFICATION_READ_TIMEOUT:5s}
+    api-key: ${DOCUMENT_VERIFICATION_API_KEY:}
+  pep-sanctions:
+    base-url: ${PEP_SANCTIONS_BASE_URL:http://localhost:8091}
+    connect-timeout: ${PEP_SANCTIONS_CONNECT_TIMEOUT:2s}
+    read-timeout: ${PEP_SANCTIONS_READ_TIMEOUT:5s}
+    api-key: ${PEP_SANCTIONS_API_KEY:}
